@@ -58,6 +58,8 @@
 	;                             modules that can remain unused for some
 	;                             applications or games. Added support for
 	;                             Sega Game Gear palette.
+	; Revision date: Dec/02/2026. Sega Master System allows 255 tiles for
+	;                             width and stride width in CPYBLK.
 	;
 
 	;
@@ -618,17 +620,21 @@ ENASCR:
     if MODULE_CPYBLK
 CPYBLK:
 	pop hl
-	ex af,af'
+	ex af,af'	; Stride width into a'
 	pop af
-	ld b,a
+	ld b,a		; Height.
 	pop af
-	ld c,a
+	ld c,a		; Width.
 	pop de
 	ex (sp),hl
 	call nmi_off
 .1:	push bc
 	push hl
 	ld b,0
+    if SMS
+	sla c
+	rl b
+    endif
 	call LDIRVM
 	ex de,hl
     if SMS
@@ -643,6 +649,9 @@ CPYBLK:
 	ld c,a
 	ld b,0
 	add hl,bc
+    if SMS
+	add hl,bc
+    endif
 	ex af,af'
 	pop bc
 	djnz .1

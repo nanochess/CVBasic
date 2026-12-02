@@ -5401,8 +5401,6 @@ void compile_statement(int check_for_else)
                         final = evaluate_level_0(&type);    /* Source/target Width */
                         if ((type & MAIN_TYPE) == TYPE_16)
                             final = node_create(N_REDUCE16, 0, final, NULL);
-                        if (machine == SMS)
-                            final = node_create(N_MUL8, 0, final, node_create(N_NUM8, 2, NULL, NULL));
                         node_label(final);
                         node_generate(final, 0);
                         node_delete(final);
@@ -5440,8 +5438,6 @@ void compile_statement(int check_for_else)
                             } else {
                                 if ((type & MAIN_TYPE) == TYPE_16)
                                     final = node_create(N_REDUCE16, 0, final, NULL);
-                                if (machine == SMS)
-                                    final = node_create(N_MUL8, 0, final, node_create(N_NUM8, 2, NULL, NULL));
                             }
                             node_label(final);
                             node_generate(final, 0);
