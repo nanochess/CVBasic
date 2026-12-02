@@ -24,6 +24,7 @@
 	;                             (Colecovision).
 	; Revision date: Jul/14/2026. Added program_fm.
 	; Revision date: Jul/20/2026. Moved program_fm to cvbasic_prologue.asm.
+	; Revision date: Dec/01/2026. Added write_fm_zero for SMS.
 	;
 
 rom_end:
@@ -233,6 +234,8 @@ sms_detect_fm:
         ; Write a FM register
         ; A = register
         ; E = data
+write_fm_zero:
+	ld e,0
 write_fm:
         out ($f0),a
         ld a,e

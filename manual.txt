@@ -149,7 +149,7 @@ It works as a cross-compiler over a PC and generates assembler code that can be 
 
 Platforms requirements:
   o PC with Windows XP or better.
-  o macOS X 10.6 or better (universal 32/64-bit binary)
+  o macOS 10.6 or better (universal 32/64-bit binary)
   o Linux.
 
 The current limitations are:
@@ -487,8 +487,7 @@ The following statements are available:
      For Sega Master System:
 
      All the VRAM $0000-$3fff can be used for tiles. Each 8x8 tile uses 32 bytes.
-     Each 8 bytes cover a color bit from least significant bit to most significant
-     bit.
+     Each 4 bytes cover the four color bits for a 8-pixel stripe of a tile.
 
      However the area $3800-$3dff contains the screen pattern data. The even bytes
      contain the pattern number, and the odd bytes contain the bit 8 of pattern
@@ -921,6 +920,9 @@ The following statements are available:
          PRINT AT 31,"A"   ' Upper-right corner
          PRINT AT 736,"A"  ' Bottom-left corner
          PRINT AT 767,"A"  ' Bottom-right corner
+
+     Sega Game Gear only displays data in the central portion of
+     the screen.
 
      NES/Famicom allows for a 32x30 screen area (960 characters),
      however, only the center area (28 rows) can be guaranteed
@@ -1776,9 +1778,9 @@ You can measure your program by checking the generated LST file created by
 the assembler.
          
      
->>>>>>>>>>>>>>  Permissions in Mac OS X and Linux
+>>>>>>>>>>>>>>  Permissions in macOS and Linux
 
-The provided executables for both Mac OS X and Linux probably will not have
+The provided executables for both macOS and Linux probably will not have
 the right permissions when uncompressed.
 
 So is suggested to run these commands in your CVBasic directory:
