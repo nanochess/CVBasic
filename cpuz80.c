@@ -719,32 +719,6 @@ void cpuz80_node_label(struct node *node)
                     }
                     break;
                 }
-                if (node->left->type == N_NUM16)
-                    explore = node->left;
-                else if (node->right->type == N_NUM16)
-                    explore = node->right;
-                else
-                    explore = NULL;
-                if (explore != NULL && (explore->value == 0 || explore->value == 1 || is_power_of_two(explore->value))) {
-                    c = explore->value;
-                    cpuz80_node_label(node->left);
-                    cpuz80_node_label(node->right);
-                    if (c == 0) {
-                        node->regs = REG_HL;
-                    } else {
-                        node->regs = node->left->regs | node->right->regs;
-                        if (node->left != explore)
-                            node = node->left;
-                        else
-                            node = node->right;
-                        if (c >= 256) {
-                            if (node->type == N_EXTEND8 || node->type == N_EXTEND8S) {
-                                node->regs |= REG_A;
-                            }
-                        }
-                    }
-                    break;
-                }
             }
             if (node->type == N_DIV16) {
                 if (node->right->type == N_NUM16 && (node->right->value == 2 || node->right->value == 4 || node->right->value == 8 || node->right->value == 16)) {
