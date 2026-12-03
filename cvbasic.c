@@ -33,7 +33,7 @@
 #define DEFAULT_ASM_LIBRARY_PATH ""
 #endif
 
-#define VERSION "v0.9.3 Nov/02/2026"
+#define VERSION "v0.9.3 Dec/03/2026"
 
 #define TEMPORARY_ASSEMBLER "cvbasic_temporary.asm"
 
