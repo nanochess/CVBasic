@@ -486,6 +486,15 @@ WRTVRM:
 	db $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
 
 	; Located at $0066
+	push bc
+	push de
+	push hl
+	push af
+	;CVBASIC MARK 3 DON'T CHANGE
+	pop af
+	pop hl
+	pop de
+	pop bc
 	ei		; NMI handler (pause button)
 	retn
     endif
@@ -1903,8 +1912,17 @@ nmi_handler:
     if SORD+MEMOTECH
         call ctc_reti
     endif
-    if SG1000+SMS+MSX+SVI+SORD+MEMOTECH+NABU
+    if SG1000+MSX+SVI+SORD+MEMOTECH+NABU
 	in a,(VDPR+1)
+	ld (vdp_status),a
+    endif
+    if SMS
+	in a,(VDPR+1)
+	or a
+	jp m,.8
+	;CVBASIC MARK 2 DON'T CHANGE
+	jp exit_int
+.8:
 	ld (vdp_status),a
     endif
 
@@ -3081,6 +3099,7 @@ nmi_handler:
     endif
 	;CVBASIC MARK DON'T CHANGE
 
+exit_int:
   if CVBASIC_BANK_SWITCHING
 	pop af
     if COLECO
