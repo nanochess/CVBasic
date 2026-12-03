@@ -1003,19 +1003,19 @@ define_sprite:
     if MODULE_UPDATE_SPRITE
 update_sprite:
     if SMS
-	pop bc		; Pop return address.
+	pop hl		; Pop return address.
 	pop de		; 3th. argument in D (Y-coordinate)
 	ld e,a		; 4th. argument in E (frame)
-	pop af		; 2nd. argument in A (X-coordinate)
-	pop hl		; 1st. argument in H (sprite number)
-	push bc		; Push return address.
-	ld l,h
-	res 7,l
-	res 6,l
+	pop bc		; 2nd. argument in B (X-coordinate)
+	pop af		; 1st. argument in A (sprite number)
+	push hl		; Push return address.
+	and $3f
+	ld l,a
 	ld h,sprites>>8
-	ld (hl),a
-	sla l
-	set 7,l
+	ld (hl),b
+	add a,a
+	or $80
+	ld l,a
 	ld (hl),d
 	inc l
 	ld (hl),e

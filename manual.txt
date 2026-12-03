@@ -5,7 +5,7 @@
                     http://nanochess.org/
 
 First developed: Feb/27/2024
-Last revision: Nov/02/2026
+Last revision: Dec/03/2026
 
 
 >>>>>>>>>>>>>>  Legal notice
@@ -22,12 +22,16 @@ All trademarks are property of their respective owners.
 
 >>>>>>>>>>>>>>  Changes in this version
 
-v0.9.3 Nov/02/2026  o Added support for Sega Game Gear.
+v0.9.3 Dec/03/2026  o Added support for Sega Game Gear.
                     o Added support for 16K RAM expansion in Pencil II.
                     o Added modules for Z80 assembler prologue. This
                       saves up to 603 bytes removing unused modules from
                       the output (for example, fast multiplication, 
                       division, modulo, etc.)
+                    o SMS: Now allows 255 tiles width and stride in SCREEN.
+                    o SMS: Optimized memory copy and sprite updating.
+                    o SMS: Implemented ON PAUSE and ON LINE.
+                    o Z80: Solved bug in multiplication by 256 (overwrote A)
                     o Solved bug in LDIRMV for SVI-318/328.
 
 v0.9.2 Jul/23/2026  o FM synthesis for MSX, MSX2, and Sega Master System.
@@ -460,9 +464,16 @@ The following statements are available:
      handle non-specified values. You can exit using EXIT SELECT.
 
   ON FRAME GOSUB label
+  ON PAUSE GOSUB label
+  ON LINE GOSUB label
   
-     On each video frame interrupt, the CVBasic core will call the indicated
-     PROCEDURE.
+     For ON FRAME, on each video frame interrupt, the CVBasic core will call the
+     indicated PROCEDURE.
+
+     Sega Master System allows ON PAUSE (called when the Pause button is pressed)
+     and ON LINE (called when the Line Interrupt happens). For Pause is
+     recommended to make it only a single variable assignment, and for Line
+     Interrupt only setting/reading variables and VDP ports.
 
      This doesn't generate any code and should only appear once in your program.
      Also, it’s important to keep in mind this procedure could be called even
