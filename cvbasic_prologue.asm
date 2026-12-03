@@ -3240,7 +3240,7 @@ keyboard_handler:
 	ei
 	reti
     endif
-    if SORD+(COLECO&COLECO_SPINNER)
+    if SORD+SMS+(COLECO&COLECO_SPINNER)
 wait:
 	ld a,(frame)
 	ld d,a
