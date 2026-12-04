@@ -1013,8 +1013,8 @@ update_sprite:
 	ld l,a
 	ld h,sprites>>8
 	ld (hl),b
+	add a,h		; It depends on h = $c0.
 	add a,a
-	or $80
 	ld l,a
 	ld (hl),d
 	inc l
