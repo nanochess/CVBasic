@@ -33,7 +33,7 @@
 #define DEFAULT_ASM_LIBRARY_PATH ""
 #endif
 
-#define VERSION "v0.9.3 Dec/03/2026"
+#define VERSION "v0.9.3 Dec/06/2026"
 
 #define TEMPORARY_ASSEMBLER "cvbasic_temporary.asm"
 
@@ -7450,6 +7450,10 @@ int main(int argc, char *argv[])
         }
         fprintf(stderr, "%d RAM bytes used of %d bytes available.\n", bytes_used, available_bytes);
     }
+    if (machine == COLECOVISION && pencil != 0)
+        machine = PENCIL;
+    if (machine == SMS && game_gear != 0)
+        machine = GAMEGEAR;
     fprintf(stderr, "Compilation finished for %s.\n\n", consoles[machine].canonical);
     exit(err_code);
 }

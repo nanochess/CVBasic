@@ -22,7 +22,7 @@ All trademarks are property of their respective owners.
 
 >>>>>>>>>>>>>>  Changes in this version
 
-v0.9.3 Dec/03/2026  o Added support for Sega Game Gear.
+v0.9.3 Dec/03/2026  o Added support for Sega Game Gear (and viboritas_gg.bas)
                     o Added support for 16K RAM expansion in Pencil II.
                     o Added modules for Z80 assembler prologue. This
                       saves up to 603 bytes removing unused modules from
@@ -933,7 +933,9 @@ The following statements are available:
          PRINT AT 767,"A"  ' Bottom-right corner
 
      Sega Game Gear only displays data in the central portion of
-     the screen.
+     the screen. This is 20x18 tiles centered in the 32x24 area.
+     The top-left corner would be 102, top-right corner 121,
+     bottom-left corner would be 646, and bottom-right 665.
 
      NES/Famicom allows for a 32x30 screen area (960 characters),
      however, only the center area (28 rows) can be guaranteed
