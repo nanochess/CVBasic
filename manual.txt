@@ -1820,6 +1820,24 @@ Amy's CVPaint Studio
 Kamshaft's CV Toolkit, including Sprite Tool, Tile Creator, Sound Creator, and Music Tracker
 
   https://cvaddict.com/tools/
+
+
+>>>>>>>>>>>>>>  The book
+
+You can get a book with examples for five complete games: Game of Ball, Monkey
+Moon, Space Raiders, Bouncy Cube, and Dungeon Warrior.
+
+    o Programming Games for Colecovision, paperback, 250 pages.
+      https://www.lulu.com/shop/oscar-toledo-gutierrez/programming-games-for-colecovision/paperback/product-95qvzj8.html
+    o Programming Games for Colecovision, hardcover, 250 pages.
+      https://www.lulu.com/shop/oscar-toledo-gutierrez/programming-games-for-colecovision/hardcover/product-84nm767.html
+    o Programming Games for Colecovision, PDF ebook, 250 pages.
+      https://nanochess.org/store.html
+
+The Sega Master System is different enough to require its own book:
+
+    o Programming Games for Sega Master System, paperback, 250 pages.
+      https://www.lulu.com/es/shop/oscar-toledo-gutierrez/programming-games-for-sega-master-system/paperback/product-rmq7wk7.html
   
 
 >>>>>>>>>>>>>>  Acknowledgments
