@@ -475,9 +475,9 @@ The following statements are available:
      recommended to make it only a single variable assignment, and for Line
      Interrupt only setting/reading variables and VDP ports.
 
-     This doesn't generate any code and should only appear once in your program.
-     Also, it’s important to keep in mind this procedure could be called even
-     before your initialization routines are executed.
+     These statements doesn't generate any code and should only appear once in
+     your program. Also, it’s important to keep in mind this procedure could be
+     called even before your initialization routines are executed.
 
      The only valid assumption is that every single variable is zero after
      booting. It's your responsibility that the code doesn't take too long to

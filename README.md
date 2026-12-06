@@ -366,6 +366,9 @@ All the games in the book will compile for **all** the platforms, except Sega Ma
 * [Programming Games for Colecovision, hardcover, 250 pages](https://www.lulu.com/shop/oscar-toledo-gutierrez/programming-games-for-colecovision/hardcover/product-84nm767.html?page=1&pageSize=4)
 * [Programming Games for Colecovision, PDF ebook, 250 pages](https://nanochess.org/store.html)
 
+The Sega Master System is different enough to require its own book:
+
+[Programming Games for Sega Master System, paperback, 250 pages](https://www.lulu.com/es/shop/oscar-toledo-gutierrez/programming-games-for-sega-master-system/paperback/product-rmq7wk7.html?page=1&pageSize=4)
 
 ### Toolkits
 
