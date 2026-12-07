@@ -470,10 +470,11 @@ The following statements are available:
      For ON FRAME, on each video frame interrupt, the CVBasic core will call the
      indicated PROCEDURE.
 
-     Sega Master System allows ON PAUSE (called when the Pause button is pressed)
-     and ON LINE (called when the Line Interrupt happens). For Pause is
-     recommended to make it only a single variable assignment, and for Line
-     Interrupt only setting/reading variables and VDP ports.
+     Sega consoles allows ON PAUSE (called when the Pause button is pressed),
+     and Sega Master System allows ON LINE (called when the Line Interrupt
+     happens). For PAUSE is recommended to make it only a single variable
+     assignment, and for Line Interrupt only setting/reading variables and VDP
+     ports.
 
      These statements doesn't generate any code and should only appear once in
      your program. Also, it’s important to keep in mind this procedure could be
