@@ -3432,8 +3432,8 @@ void compile_statement(int check_for_else)
                     label->used |= LABEL_CALLED_BY_GOSUB;
                     pause_drive = label;
                     get_lex();
-                    if (machine != SMS)
-                        emit_error("ON PAUSE GOSUB only available in Sega Master System");
+                    if (machine != SMS && machine != SG1000)
+                        emit_error("ON PAUSE GOSUB only available in Sega consoles");
                 } else {
                     type = evaluate_expression(0, 0, 0);
                     fast = 0;

@@ -153,7 +153,7 @@ It works as a cross-compiler over a PC and generates assembler code that can be 
 
 Platforms requirements:
   o PC with Windows XP or better.
-  o macOS 10.6 or better (universal 32/64-bit binary)
+  o macOS 15.7 or better (64-bit binary)
   o Linux.
 
 The current limitations are:
@@ -1798,8 +1798,8 @@ the right permissions when uncompressed.
 
 So is suggested to run these commands in your CVBasic directory:
 
-  chmod 755 cvbasic
-  chmod 755 cvbasic_linux
+  chmod 744 cvbasic
+  chmod 744 cvbasic_linux
 
 If your CVBasic directory is not in the current path you can run it using this
 while at CVBasic directory:
