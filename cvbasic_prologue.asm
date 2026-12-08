@@ -72,7 +72,7 @@
 	; Technical requirements:
 	; * Minimum of 28 cycles between VDP writes for 3.58 mhz. systems.
 	; * Minimum of 31 cycles between VDP writes for 4.00 mhz. systems.
-	; * For SMS minimum of 28 cycles between VDP writes (3.58 mhz)
+	; * For SMS minimum of 26 cycles between VDP writes (3.58 mhz)
 	; * For MSX2 (V9938) minimum of 23 cycles between VDP writes (3.58 mhz)
 	;
 	; Dependances:
@@ -1936,12 +1936,12 @@ nmi_handler:
 	call SETWRT
 	ld hl,sprites
 	ld bc,$4000+VDP
-	otir	; In VBLANK
+	otir		; In VBLANK everything is possible.
 	ld hl,$3f80
 	call SETWRT
 	ld hl,sprites+128
 	ld bc,$8000+VDP
-	otir	; In VBLANK
+	otir		; In VBLANK everything is possible.
 	jr .5
 
 .4:	ld hl,$3f00
@@ -1950,48 +1950,50 @@ nmi_handler:
 	inc a
 	and $3f
 	ld (flicker),a
-	ld l,a
 	ld h,sprites>>8
 	ld bc,$4000+VDP
-	ld de,6
-	outi
-	add hl,de
-	res 6,l
-	outi
-	add hl,de
-	res 6,l
-	outi
-	add hl,de
-	res 6,l
-	outi
-	add hl,de
-	res 6,l
-	jp nz,$-20
+	ld de,$3f07
+.sms1:
+	add a,e		; 4
+	and d		; 4
+	ld l,a		; 4
+	outi		; 16
+	add a,e		; 4
+	and d		; 4
+	ld l,a		; 4
+	outi		; 16
+	add a,e		; 4
+	and d		; 4
+	ld l,a		; 4
+	outi		; 16
+	add a,e		; 4
+	and d		; 4
+	ld l,a		; 4
+	outi		; 16
+	jp nz,.sms1	; 10
 	ld hl,$3f80
 	call SETWRT
 	ld a,(flicker)
 	add a,a
-	or $80
-	ld l,a
 	ld bc,$8000+VDP
-	ld de,12
+	ld de,$800e
+	add a,e		; 4
+	or d		; 4
 .6:
-	ld h,sprites>>8
-	outi
-	nop
-	nop
-	nop
+	ld l,a		; 4
+	ld h,sprites>>8	; 7
 	outi		; 16
-	add hl,de	; 11
-	set 7,l		; 8
-	ld h,sprites>>8
-	outi
-	nop
-	nop
-	nop
+	nop		; 4
+	add a,e		; 4
+	or d		; 4
 	outi		; 16
-	add hl,de	; 11
-	set 7,l		; 8
+	ld l,a		; 4
+	ld h,sprites>>8	; 7
+	outi		; 16
+	nop		; 4
+	add a,e		; 4
+	or d		; 4
+	outi		; 16
 	jp nz,.6	; 10
 .5:
     else
@@ -4644,6 +4646,21 @@ WRITE_VRAM:	equ $1fdf
 	ld (mode),a
     if SMS
 	call mode_4
+	; NTSC/PAL detection.
+	halt
+	halt
+	ld a,(frame)
+	ld d,a
+	ld bc,$f9c0	; It counts $05eb in NTSC mode.
+.smsntsc:		; And $0738 in PAL mode.
+	inc bc		; 6
+	ld a,(frame)	; 13
+	cp d		; 4
+	jr z,.smsntsc	; 12
+	ld a,b
+	rlca
+	and $01
+	ld (ntsc),a
     else
 	call mode_0
     endif

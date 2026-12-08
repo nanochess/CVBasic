@@ -300,7 +300,7 @@ struct node *node_create(enum node_type type, int value, struct node *left, stru
                  (left->type == N_MUL16 && left->right->type == N_NUM16 &&
                   is_power_of_two(left->right->value & 0xff)) ||
                  (left->type == N_DIV16 && left->right->type == N_NUM16 &&
-                  is_power_of_two(left->right->value & 0xff))) &&
+                  left->right->value < 256 && is_power_of_two(left->right->value))) &&
                 (left->left->type == N_EXTEND8 || left->left->type == N_EXTEND8S) && left->right->type == N_NUM16) {
                 
                 if (left->type == N_PLUS16)
@@ -448,6 +448,8 @@ struct node *node_create(enum node_type type, int value, struct node *left, stru
             break;
         case N_DIV16:   /* 16-bit unsigned division */
             if (left->type == N_NUM16 && right->type == N_NUM16) {  /* Optimize constant case */
+                if (right->value == 0)
+                    break;
                 left->value = left->value / right->value;
                 node_delete(right);
                 return left;
@@ -459,6 +461,8 @@ struct node *node_create(enum node_type type, int value, struct node *left, stru
             break;
         case N_MOD16:   /* 16-bit unsigned modulo */
             if (left->type == N_NUM16 && right->type == N_NUM16) {  /* Optimize constant case */
+                if (right->value == 0)
+                    break;
                 left->value = left->value % right->value;
                 node_delete(right);
                 return left;
