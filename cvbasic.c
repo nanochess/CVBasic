@@ -2895,59 +2895,67 @@ void compile_statement(int check_for_else)
                 }
             } else if (strcmp(name, "EXIT") == 0) {
                 struct loop *loop_explorer;
+                int loop_type;
                 
                 get_lex();
-                
-                /* Avoid IF blocks */
-                loop_explorer = loops;
-                while (loop_explorer != NULL) {
-                    if (loop_explorer->type != NESTED_IF)
-                        break;
-                    loop_explorer = loop_explorer->next;
-                }
-                if (loops == NULL || loop_explorer == NULL) {
-                    emit_error("nowhere to EXIT");
+                if (lex != C_NAME) {
+                    emit_error("missing EXIT type (WHILE/FOR/DO/SELECT)");
+                    loop_type = -1;
+                } else if (strcmp(name, "FOR") == 0) {
+                    get_lex();
+                    loop_type = NESTED_FOR;
+                } else if (strcmp(name, "WHILE") == 0) {
+                    get_lex();
+                    loop_type = NESTED_WHILE;
+                } else if (strcmp(name, "DO") == 0) {
+                    get_lex();
+                    loop_type = NESTED_DO;
+                } else if (strcmp(name, "SELECT") == 0) {
+                    get_lex();
+                    loop_type = NESTED_SELECT;
                 } else {
-                    if (lex != C_NAME) {
-                        emit_error("missing type of EXIT, WHILE/FOR/DO");
-                    } else if (strcmp(name, "FOR") == 0) {
-                        get_lex();
-                        if (loop_explorer->type != NESTED_FOR) {
+                    emit_error("only supported EXIT WHILE/FOR/DO/SELECT");
+                    get_lex();
+                    loop_type = -1;
+                }
+                if (loop_type != -1) {
+                    loop_explorer = loops;
+                    while (loop_explorer != NULL) {
+                        if (loop_type == NESTED_DO) {
+                            if (loop_explorer->type == NESTED_DO_LOOP)
+                                break;
+                        }
+                        if (loop_explorer->type == loop_type)
+                            break;
+                        loop_explorer = loop_explorer->next;
+                    }
+                    if (loop_explorer == NULL) {
+                        if (loop_type == NESTED_FOR) {
                             emit_error("EXIT FOR without FOR");
-                        } else {
+                        } else if (loop_type == NESTED_WHILE) {
+                            emit_error("EXIT WHILE without WHILE");
+                        } else if (loop_type == NESTED_DO) {
+                            emit_error("EXIT DO without DO");
+                        } else if (loop_type == NESTED_SELECT) {
+                            emit_error("EXIT SELECT without SELECT");
+                        }
+                    } else {
+                        if (loop_type == NESTED_FOR) {
                             if (loop_explorer->label_exit == 0)
                                 loop_explorer->label_exit = next_local++;
                             sprintf(temp, INTERNAL_PREFIX "%d", loop_explorer->label_exit);
                             generic_jump(temp);
-                        }
-                    } else if (strcmp(name, "WHILE") == 0) {
-                        get_lex();
-                        if (loop_explorer->type != NESTED_WHILE) {
-                            emit_error("EXIT WHILE without WHILE");
-                        } else {
+                        } else if (loop_type == NESTED_WHILE) {
                             sprintf(temp, INTERNAL_PREFIX "%d", loop_explorer->label_exit);
                             generic_jump(temp);
-                        }
-                    } else if (strcmp(name, "DO") == 0) {
-                        get_lex();
-                        if (loop_explorer->type != NESTED_DO && loop_explorer->type != NESTED_DO_LOOP) {
-                            emit_error("EXIT DO without DO");
-                        } else {
+                        } else if (loop_type == NESTED_DO) {
                             loop_explorer->var[0] = '1';
                             sprintf(temp, INTERNAL_PREFIX "%d", loop_explorer->label_exit);
                             generic_jump(temp);
-                        }
-                    } else if (strcmp(name, "SELECT") == 0) {
-                        get_lex();
-                        if (loop_explorer->type != NESTED_SELECT) {
-                            emit_error("EXIT SELECT without SELECT");
-                        } else {
+                        } else if (loop_type == NESTED_SELECT) {
                             sprintf(temp, INTERNAL_PREFIX "%d", loop_explorer->label_exit);
                             generic_jump(temp);
                         }
-                    } else {
-                        emit_error("only supported EXIT WHILE/FOR/DO/SELECT");
-                        get_lex();
                     }
                 }
             } else if (strcmp(name, "REM") == 0) {
