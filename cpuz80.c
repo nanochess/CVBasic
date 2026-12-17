@@ -554,7 +554,7 @@ void cpuz80_node_label(struct node *node)
                     cpuz80_node_label(node->left);
                     cpuz80_node_label(node->right);
                     if (node->right->regs == REG_A) {
-                        node->regs = REG_A | REG_B;
+                        node->regs = node->left->regs | REG_A | REG_B;
                     } else {
                         node->regs = node->left->regs | node->right->regs | REG_BC;
                     }
@@ -569,7 +569,7 @@ void cpuz80_node_label(struct node *node)
                 if ((node->type == N_PLUS8 || node->type == N_MINUS8 || node->type == N_OR8 || node->type == N_AND8 || node->type == N_XOR8) && node->right->type == N_PEEK8 && (node->right->left->regs & REG_A) == 0) {
                     node->regs = node->left->regs | node->right->left->regs;
                 } else if (node->left->regs == REG_A) {
-                    node->regs = REG_A | REG_B;
+                    node->regs = node->right->regs | REG_A | REG_B;
                 } else {
                     node->regs = node->left->regs | node->right->regs | REG_BC;
                 }
