@@ -541,6 +541,7 @@ void cpu9900_label(char *label)
  */
 void cpu9900_empty(void)
 {
+    last_r0_load[0] = '\0';
 }
 
 /*

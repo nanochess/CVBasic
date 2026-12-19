@@ -6290,6 +6290,13 @@ void compile_statement(int check_for_else)
                     }
                 }
                 fprintf(output, "%s\n", &line[line_pos]);
+                /* The assembler code can change any register */
+                if (target == CPU_6502)
+                    cpu6502_empty();
+                if (target == CPU_9900)
+                    cpu9900_empty();
+                if (target == CPU_Z80)
+                    cpuz80_empty_all();
                 line_pos = line_size;
                 get_lex();
             } else if (strcmp(name, "BANK") == 0) {
