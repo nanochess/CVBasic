@@ -119,6 +119,18 @@ void cpuz80_empty(void)
 }
 
 /*
+ ** Reset A and HL registers (after inline assembler code)
+ */
+void cpuz80_empty_all(void)
+{
+    z80_a_value[0] = '\0';
+    z80_a_alias[0] = '\0';
+    z80_hl_value[0] = '\0';
+    z80_hl_alias[0] = '\0';
+    z80_flag_z_valid = 0;
+}
+
+/*
  ** Emit a Z80 instruction with no operand
  */
 void cpuz80_noop(char *mnemonic)

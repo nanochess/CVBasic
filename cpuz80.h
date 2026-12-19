@@ -23,6 +23,7 @@
 extern void cpuz80_dump(void);
 extern void cpuz80_label(char *);
 extern void cpuz80_empty(void);
+extern void cpuz80_empty_all(void);
 extern void cpuz80_noop(char *);
 extern void cpuz80_1op(char *, char *);
 extern void cpuz80_2op(char *, char *, char *);
