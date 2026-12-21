@@ -1,14 +1,9 @@
-The TI99 support is still experimental and in development.
-
-Currently the following demos work:
-test1, happy_face, example, face_joystick, vgm, test2, demo, music, portrait, oscar, space_attack, viboritas, oscar_compressed, bank
-
 The current build creates an assembly language file intended to be assembled with xas99 from the xdt99 tool suite: 
 https://github.com/endlos99/xdt99
 
 Other assemblers are unlikely to work as it makes use of some of xdt99's features.
 
-The target is a stock TI-99/4A system with 32k memory expansion and joysticks. Both joysticks are supported with a single button. The second button is simulated on the keyboard with control for player 1 and fctn for player 2. CONT1.KEY will also return uppercase ASCII characters from the keyboard in addition to the stock 0-9, #, * for compatibility with Coleco programs. No keypad is implemented for controller 2 - only the joystick.
+The target is a stock TI-99/4A system with 32k memory expansion and joysticks. Both joysticks are supported with a single button each. The second button is simulated on the keyboard with control for player 1 and fctn for player 2. CONT1.KEY will also return uppercase ASCII characters from the keyboard in addition to the stock 0-9, #, * for compatibility with Coleco programs. No keypad is implemented for controller 2 - only the joystick.
 
 The program supports FCTN-= (Alt-= on PC emulation) to reset.
 
@@ -53,4 +48,16 @@ The resulting cartridge can be used directly on Classic99 and js99er. For MAME, 
 </romset>
 ---------
 
-The programs will no longer work from disk. If you have a need for that, let me know, we can add a configuration switch, but it is much more limited.
+There are two noted limitations:
+
+1) Cartridge banks on the TI-99/4A are only 8k, compared to the 16k of the ColecoVision. This means that banking may need to be rearranged to fit. (Conversely, if written for the TI first the programs should work on Coleco and others, but will waste unused space.)
+
+2) All labels are 16 bit aligned. This is not usually an issue but if you have a label in the middle of a data table at an odd byte address, it will end up padded to the next 16-bit address:
+
+my_data_1:
+    DATA BYTE 1,2,3
+my_data_2:
+    DATA BYTE 4,5,6
+    
+If you access my_data_1 and my_data_2 independently this is fine. But if you expect my_data_1 to roll over into my_data_2, you will get an extra byte between 3 and 4 because the label my_data_2 forces a 16-bit alignment.
+
