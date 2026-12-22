@@ -68,8 +68,8 @@ key2_data	    bss 1       ; byte - keyboard (not used)
 frame	        bss 2       ; word
 lfsr		    bss 2       ; word MUST BE EVEN ALIGNED
 
+flicker         bss 1       ; byte but MUST BE EVEN ALIGNED
 mode            bss 1
-flicker         bss 1
 
 ntsc            bss 1
 
@@ -833,28 +833,57 @@ int_handler
     movb *r13+,@VDPWDATA
     dec r12
     jne -!7
-    jmp !5
+    jmp joyread
 
 !4
-    movb @flicker,r11   ; here we write it rotated every frame
-    ai r11,>0400
-    andi r11,>7f00
-    movb r11,@flicker
-    swpb r11            ; make count
-    li r12,32           ; count
+    li r11,>8000        ; going to fetch flicker and invert direction
+    xor @flicker,r11    ; fetch and invert msb - note we fetch 16 bits but only care about 8
+    jlt !8
+    ai r11,>1000        ; increment by 4 sprites every time we go back to positive direction
+    andi r11,>7000      ; unfortunate extra mask needed for end of table - force alignment
+!8
+    andi r11,>fc00      ; get down to just the bits we want to preserve
+    li r12,32           ; prepare count of sprites
+    movb r11,@flicker   ; and write the flicker address back
+    jlt !9              ; if negative, go to the backwards copy
+    
+    swpb r11            ; make offset
+    ai r11,sprites      ; make address
 
 !6
-    ai r11,sprites        ; this is still faster than separate incs
     movb *r11+,@VDPWDATA  ; copy one sprite
-    movb *r11+,@VDPWDATA  ; no delay needed    
+    movb *r11+,@VDPWDATA  ; no delay needed on 9900
     movb *r11+,@VDPWDATA    
-    movb *r11,@VDPWDATA   ; small optimization, since we have an add coming anyway
-    ai r11,-(sprites-1)   ; remove address and add the rest of the increment
-    andi r11,>007F        ; clamp it in range
+    movb *r11+,@VDPWDATA  
+    ci r11,sprites+128    ; wrap around point?
+    jl !3
+    ai r11,-128           ; yes, wrap
+!3    
     dec r12
     jne -!6
-!5
+    jmp joyread
+    
+!9
+    andi r11,>7f00      ; reverse copy, so remove the flag bit
+    swpb r11            ; make offset
+    ai r11,sprites      ; make address
+    li r13,-7           ; backwards step size
 
+!2
+    movb *r11+,@VDPWDATA  ; copy one sprite
+    movb *r11+,@VDPWDATA  ; no delay needed on 9900
+    movb *r11+,@VDPWDATA    
+    movb *r11,@VDPWDATA   ; no need to waste a cycle on the extra increment
+    a r13,r11             ; step back to previous sprite
+    ci r11,sprites        ; wrap around point?
+    jhe !1
+    li r1,sprites+124     ; yes, point at last sprite in table
+!1
+    dec r12
+    jne -!2
+; fall through to joyread    
+
+joyread
 ; next read the joysticks - output needs to be 21xxLDRU - 1 and 2 are button and button2 respectively
 ; We don't have a button 2. We also need to read the keyboard and fill in key1_data. key2_data we
 ; will leave unused. Note key1_data expects Coleco-style 0-9,10-*,11-#,15=not pressed, but we can throw
