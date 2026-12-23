@@ -6688,15 +6688,15 @@ void compile_basic(void)
 
             /*
              ** We can look ahead a little - get_lex won't mess with temp[]
-             ** and we can use it to tell if the TI port needs to output an EVEN directive.
              */
             get_lex();
 
-            if (target == CPU_9900 && lex == C_NAME && strcmp(name, "PROCEDURE") == 0) {
+            if (target == CPU_9900) {
                 /*
-                 ** code MUST be even aligned
-                 ** this won't trigger for inline labels, but I don't
-                 ** think inline labels can become misaligned?
+                 ** code and word DATA MUST be even aligned. Aligning every
+                 ** label also covers a label on its own line ahead of DATA.
+                 ** This is a no-op for code, and only pads after an odd
+                 ** length byte table.
                  */
                 cpu9900_noop("even");
             }
