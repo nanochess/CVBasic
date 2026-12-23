@@ -877,7 +877,7 @@ int_handler
     a r13,r11             ; step back to previous sprite
     ci r11,sprites        ; wrap around point?
     jhe !1
-    li r1,sprites+124     ; yes, point at last sprite in table
+    li r11,sprites+124     ; yes, point at last sprite in table
 !1
     dec r12
     jne -!2
