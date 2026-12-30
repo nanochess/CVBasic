@@ -193,17 +193,21 @@ void generic_comparison_8bit(int min, int max, char *label)
         sprintf(value, "%d", min);
         cpuz80_1op("CP", value);
         cpuz80_2op("JP", "C", label);
-        sprintf(value, "%d", max + 1);
-        cpuz80_1op("CP", value);
-        cpuz80_2op("JP", "NC", label);
+        if (max < 255) {
+            sprintf(value, "%d", max + 1);
+            cpuz80_1op("CP", value);
+            cpuz80_2op("JP", "NC", label);
+        }
     }
     if (target == CPU_6502) {
         sprintf(value, "#%d", min);
         cpu6502_1op("CMP", value);
         cpu6502_1op("BCC.L", label);
-        sprintf(value, "#%d", max + 1);
-        cpu6502_1op("CMP", value);
-        cpu6502_1op("BCS.L", label);
+        if (max < 255) {
+            sprintf(value, "#%d", max + 1);
+            cpu6502_1op("CMP", value);
+            cpu6502_1op("BCS.L", label);
+        }
     }
     if (target == CPU_9900) {
         char internal_label[256], internal_label2[256], internal_label3[256];
@@ -273,12 +277,14 @@ void generic_comparison_16bit(int min, int max, char *label)
         cpuz80_2op("SBC", "HL", "DE");
         cpuz80_2op("ADD", "HL", "DE");
         cpuz80_2op("JP", "C", label);
-        sprintf(value, "%d", max + 1);
-        cpuz80_2op("LD", "DE", value);
-/*      cpuz80_1op("OR", "A"); */ /* Guaranteed */
-        cpuz80_2op("SBC", "HL", "DE");
-        cpuz80_2op("ADD", "HL", "DE");
-        cpuz80_2op("JP", "NC", label);
+        if (max < 65535) {
+            sprintf(value, "%d", max + 1);
+            cpuz80_2op("LD", "DE", value);
+/*          cpuz80_1op("OR", "A"); */ /* Guaranteed */
+            cpuz80_2op("SBC", "HL", "DE");
+            cpuz80_2op("ADD", "HL", "DE");
+            cpuz80_2op("JP", "NC", label);
+        }
     }
     if (target == CPU_6502) {
         cpu6502_noop("PHA");
@@ -290,15 +296,17 @@ void generic_comparison_16bit(int min, int max, char *label)
         cpu6502_1op("SBC", value);
         cpu6502_noop("PLA");
         cpu6502_1op("BCC.L", label);
-        cpu6502_noop("PHA");
-/*      cpu6502_noop("SEC"); */ /* Guaranteed */
-        sprintf(value, "#%d", (max + 1) & 0xff);
-        cpu6502_1op("SBC", value);
-        cpu6502_noop("TYA");
-        sprintf(value, "#%d", ((max + 1) >> 8) & 0xff);
-        cpu6502_1op("SBC", value);
-        cpu6502_noop("PLA");
-        cpu6502_1op("BCS.L", label);
+        if (max < 65535) {
+            cpu6502_noop("PHA");
+/*          cpu6502_noop("SEC"); */ /* Guaranteed */
+            sprintf(value, "#%d", (max + 1) & 0xff);
+            cpu6502_1op("SBC", value);
+            cpu6502_noop("TYA");
+            sprintf(value, "#%d", ((max + 1) >> 8) & 0xff);
+            cpu6502_1op("SBC", value);
+            cpu6502_noop("PLA");
+            cpu6502_1op("BCS.L", label);
+        }
     }
     if (target == CPU_9900) {
         char internal_label[256], internal_label2[256], internal_label3[256];

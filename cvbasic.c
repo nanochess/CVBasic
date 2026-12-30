@@ -2861,10 +2861,10 @@ void compile_statement(int check_for_else)
                             get_lex();
                             optimized = 0;
                             tree = evaluate_level_0(&type);
-                            if (loops->var[0] == TYPE_8 && (type & MAIN_TYPE) == TYPE_16) {
+                            if ((loops->var[0] & MAIN_TYPE) == TYPE_8 && (type & MAIN_TYPE) == TYPE_16) {
                                 tree = node_create(N_REDUCE16, 0, tree, NULL);
                                 type = TYPE_8;
-                            } else if (loops->var[0] == TYPE_16 && (type & MAIN_TYPE) == TYPE_8) {
+                            } else if ((loops->var[0] & MAIN_TYPE) == TYPE_16 && (type & MAIN_TYPE) == TYPE_8) {
                                 tree = node_create((type & TYPE_SIGNED) ? N_EXTEND8S : N_EXTEND8, 0, tree, NULL);
                                 type = TYPE_16;
                             }
