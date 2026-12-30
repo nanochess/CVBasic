@@ -988,6 +988,8 @@ joyread
     .ifne CVBASIC_MUSIC_PLAYER
     movb @music_mode,r0
     jeq !9
+    movb @ntsc,r0
+    jeq !11
     movb @music_frame,r0
     ai r0,>0100
     ci r0,>0500
