@@ -1,0 +1,55 @@
+	'
+	' CVBasic test of CASE ranges
+	'
+	' It should show OK in each row.
+	'
+	
+	SIGNED s, #s
+
+	PRINT AT 32,"8-bit signed"
+	FOR s = -5 TO 5
+		SELECT CASE s
+			CASE -5 TO 5
+				PRINT AT 57,"OK"
+			CASE ELSE
+				PRINT AT 57,"BAD"
+		END SELECT
+	NEXT s
+
+	PRINT AT 64,"8-bit signed up to 127"
+	s = 127
+	SELECT CASE s
+		CASE 0 TO 127
+			PRINT AT 89,"OK"
+		CASE ELSE
+			PRINT AT 89,"BAD"
+	END SELECT
+
+	PRINT AT 96,"8-bit up to 255"
+	u = 200
+	SELECT CASE u
+		CASE 128 TO 255
+			PRINT AT 121,"OK"
+		CASE ELSE
+			PRINT AT 121,"BAD"
+	END SELECT
+
+	PRINT AT 128,"16-bit signed to 32767"
+	#s = 300
+	SELECT CASE #s
+		CASE 0 TO 32767
+			PRINT AT 153,"OK"
+		CASE ELSE
+			PRINT AT 153,"BAD"
+	END SELECT
+
+	PRINT AT 160,"16-bit up to 65535"
+	#u = 60000
+	SELECT CASE #u
+		CASE 50000 TO 65535
+			PRINT AT 185,"OK"
+		CASE ELSE
+			PRINT AT 185,"BAD"
+	END SELECT
+
+	WHILE 1: WEND
