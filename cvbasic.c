@@ -6982,7 +6982,7 @@ int main(int argc, char *argv[])
         fprintf(stderr, "\n");
         fprintf(stderr, "    It will return a zero error code if compilation was\n");
         fprintf(stderr, "    successful, or non-zero otherwise.\n\n");
-        fprintf(stderr, "Many thanks to acadiel, Albert, abeker, an3ss, aotta, artrag,\n");
+        fprintf(stderr, "Many thanks to acadiel, Albert, abeker, an3ss, Andrs, aotta, artrag,\n");
         fprintf(stderr, "atari2600land, carlsson, chalkyw64, CrazyBoss, drfloyd, gemintronic,\n");
         fprintf(stderr, "Jess Ragan, Kamshaft, Kiwi, MADrigal, pixelboy, Revontuli, SiRioKD,\n");
         fprintf(stderr, "Tarzilla, Tony Cruise, tursilion, unhuman, vefose, visrealm, \n");

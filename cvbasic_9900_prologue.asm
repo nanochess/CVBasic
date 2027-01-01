@@ -19,6 +19,7 @@
 ; Revision date Aug/30/2024. All samples except pletter and banking working on TMS9900 version
 ; Revision date Oct/15/2024. Added LDIRMV.
 ; Revision date May/03/2025. Fix for unpack3 which was using the stack pointer as a temp register
+; Revision date Dec/31/2026. Added PAL detection by Andrs.
 
 ;
 ; Platforms supported:
@@ -1966,6 +1967,44 @@ stlp2
     li r0,>0f0f
     mov r0,@key1_data   ; gets both - no key is >0f return
     
+    clr  r12               ; set CRU base to >0000 (TMS9901)
+
+    ; Sync to the start of a VBLANK interval
+    movb @>8802,r1         ; clear any pending VDP interrupt flag
+cont_SYNC1
+    movb @>8802,r1         ; poll VDP status register
+    jgt  cont_SYNC1        ; wait until bit 0 (MSB) = 1 (VBLANK occurred)
+    jeq  cont_SYNC1
+
+    ; Load 14-bit max (>3FFF) + Clock Mode bit (1) = >7FFF, then exit Clock Mode!
+    li   r1,>7FFF          ; bit 0 = 1 (clock mode), Bits 1-14 = >3FFF
+    ldcr r1,15             ; load timer & start decrementer
+    sbz  0                 ; exit clock mode so read register updates!
+
+    ; Wait for the very next VBLANK
+cont_SYNC2
+    movb @>8802,r1         ; poll VDP status register
+    jgt  cont_SYNC2        ; loop until next VBLANK sets MSB = 1
+    jeq  cont_SYNC2
+
+    ; Latch timer via SBO 0, read 15 bits, and exit Clock Mode
+    sbo  0                 ; freeze/latch read register
+    stcr r2,15             ; read bit 0 + 14-bit timer value
+    sbz  0                 ; return TMS9901 to normal I/O mode
+
+    ; Calculate elapsed ticks
+    srl  r2,1              ; shift out bit 0 to align 14-bit count
+    li   r1,>3FFF          ; initial start value (16,383)
+    s    r2,r1             ; R1 = elapsed ticks (~781 NTSC, ~938 PAL)
+
+    ; Compare elapsed ticks against midpoint (860 = >035C)
+    clr  r0
+    ci   r1,>035C          ; compare elapsed ticks against 860
+    jhe  cont_ISPAL        ; >= 860 ticks means 50 Hz (PAL)
+    li   r0,>0100
+cont_ISPAL
+    movb r0,@ntsc
+
     bl @music_init
     bl @mode_0
 
@@ -1977,7 +2016,6 @@ stlp2
     mov r1,@intwsr11    ; make sure screen timeout is odd so it never triggers
     li r1,>0108
     mov r1,@gplwsr14    ; GPL status flags, should already be this, but be sure
-    movb r1,@ntsc       ; init ntsc flag to true - we actually do not have a good way to detect
     li r1,>8c02
     mov r1,@gplwsr15    ; Address of VDP for GPL - should already be this, but be sure
     

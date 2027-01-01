@@ -23,6 +23,7 @@ All trademarks are property of their respective owners.
 >>>>>>>>>>>>>>  Changes in this version
 
 v0.9.4 Dec/15/2026  o EXIT now allows to exit multiple loops.
+                    o Solved bug when using CASE with maximum values.
 
 v0.9.3 Dec/03/2026  o Added support for Sega Game Gear (and viboritas_gg.bas)
                     o Added support for 16K RAM expansion in Pencil II.
